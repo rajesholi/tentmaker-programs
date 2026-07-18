@@ -1,0 +1,23 @@
+TENTMAKER PROGRAMS IMPORT FILES
+
+1. ACF JSON
+File: acf-json/tentmaker-program-fields.json
+Import from: WordPress Dashboard > ACF > Tools > Import Field Groups.
+This file contains Program Details and Home Page Programs field groups.
+ACF Pro is required because repeater and relationship fields are used.
+
+2. WORDPRESS XML
+File: imports/tentmaker-programs-content.xml
+Import from: WordPress Dashboard > Tools > Import > WordPress.
+This imports four Program posts and their ACF values:
+- One-Year Diploma in Software Development
+- Three-Year IT Track
+- Business Owners Coaching
+- Seminars
+
+IMPORTANT
+- Activate the theme and ACF Pro before importing XML.
+- Import the ACF JSON first, then import the XML.
+- The NPTS/partner URLs use example.com placeholders because the Section 5 URLs were not supplied. Replace them after import.
+- Featured images are not included. Add them manually to each Program.
+- After importing, go to Settings > Permalinks and click Save Changes.

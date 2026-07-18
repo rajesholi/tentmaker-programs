@@ -1,0 +1,66 @@
+/*
+Theme Name: Tentmaker Programs Theme
+Theme URI: https://example.com/
+Author: AetoNet
+Author URI: https://example.com/
+Description: A custom WordPress theme with a dynamic Programs system powered by ACF.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: tentmaker
+Tags: custom-logo, custom-menu, featured-images, education, responsive-layout
+*/
+
+:root {
+    --color-primary: #0f766e;
+    --color-primary-dark: #115e59;
+    --color-accent: #d97706;
+    --color-accent-light: #fbbf24;
+    --color-text: #1f2937;
+    --color-muted: #64748b;
+    --color-background: #fafaf7;
+    --color-soft: #eef6f3;
+    --color-white: #ffffff;
+    --color-border: #dfe7e5;
+    --container-width: 1180px;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.07);
+    --shadow-lg: 0 22px 55px rgba(15, 23, 42, 0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--color-text); background: var(--color-background); font-family: Arial, sans-serif; line-height: 1.6; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { color: var(--color-primary-dark); }
+h1, h2, h3, h4, h5, h6 { margin-top: 0; line-height: 1.2; }
+.container { width: min(calc(100% - 40px), var(--container-width)); margin-inline: auto; }
+.site-main { min-height: 60vh; }
+.site-header { background: var(--color-white); border-bottom: 1px solid var(--color-border); }
+.site-header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 24px; }
+.site-brand { color: var(--color-text); font-size: 1.25rem; font-weight: 800; }
+.primary-menu { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.site-footer { padding: 36px 0; color: rgba(255,255,255,.78); background: #123f3c; text-align: center; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: 999px; font-weight: 700; transition: .25s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { color: var(--color-white); background: var(--color-primary); border-color: var(--color-primary); }
+.button-primary:hover { color: var(--color-white); background: var(--color-primary-dark); }
+.button-outline { color: var(--color-primary); background: transparent; border-color: var(--color-primary); }
+.button-outline:hover { color: var(--color-white); background: var(--color-primary); }
+.button-light { color: var(--color-primary-dark); background: var(--color-white); }
+.text-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.home-intro { padding: 84px 0 20px; text-align: center; }
+.home-intro h1 { margin-bottom: 16px; font-size: clamp(2.4rem, 6vw, 4.6rem); }
+.home-intro p { max-width: 700px; margin: 0 auto; color: var(--color-muted); font-size: 1.1rem; }
+.content-area { padding: 80px 0; }
+.entry-card { margin-bottom: 28px; padding: 28px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+@media (max-width: 760px) {
+    .site-header-inner { align-items: flex-start; flex-direction: column; padding-block: 18px; }
+    .primary-menu { flex-wrap: wrap; }
+    .container { width: min(calc(100% - 30px), var(--container-width)); }
+}

@@ -1,0 +1,35 @@
+<?php
+/** Single program template. */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+get_header();
+while ( have_posts() ) : the_post();
+$id = get_the_ID();
+$eyebrow = get_field('program_eyebrow',$id); $summary=get_field('program_short_summary',$id); $duration=get_field('program_duration',$id); $schedule=get_field('program_schedule',$id); $mode=get_field('program_mode',$id); $status=get_field('program_status',$id); $overview=get_field('program_overview',$id);
+?>
+<main id="primary" class="site-main single-program">
+<section class="program-hero"><div class="container program-hero-grid"><div>
+<?php if($eyebrow): ?><span class="program-page-eyebrow"><?php echo esc_html($eyebrow); ?></span><?php endif; ?>
+<h1><?php the_title(); ?></h1><?php if($summary): ?><p class="program-hero-summary"><?php echo esc_html($summary); ?></p><?php endif; ?>
+<div class="program-hero-meta"><?php if($duration): ?><div><span>Duration</span><strong><?php echo esc_html($duration); ?></strong></div><?php endif; ?><?php if($schedule): ?><div><span>Schedule</span><strong><?php echo esc_html($schedule); ?></strong></div><?php endif; ?><?php if($mode): ?><div><span>Mode</span><strong><?php echo esc_html($mode); ?></strong></div><?php endif; ?></div>
+<?php if($status): ?><span class="program-status program-status--<?php echo esc_attr(sanitize_html_class($status)); ?>"><?php echo esc_html(tentmaker_program_status_label($status)); ?></span><?php endif; ?>
+</div><div class="program-hero-media"><?php if(has_post_thumbnail()): the_post_thumbnail('large',array('class'=>'program-hero-image')); else: ?><div class="program-card-placeholder"><span>Program</span></div><?php endif; ?></div></div></section>
+
+<?php if($overview || get_the_content()): ?><section class="program-content-section"><div class="container program-narrow-container"><span class="program-section-number">01</span><h2>Program Overview</h2><div class="program-rich-text"><?php echo $overview ? wp_kses_post($overview) : apply_filters('the_content',get_the_content()); ?></div></div></section><?php endif; ?>
+
+<?php if(have_rows('learning_items')): ?><section class="program-content-section program-section-soft"><div class="container"><span class="program-section-number">02</span><h2><?php echo esc_html(get_field('learning_section_title') ?: "What You'll Learn"); ?></h2><div class="program-learning-grid"><?php while(have_rows('learning_items')): the_row(); ?><article class="program-learning-card"><h3><?php echo esc_html(get_sub_field('title')); ?></h3><p><?php echo esc_html(get_sub_field('description')); ?></p></article><?php endwhile; ?></div></div></section><?php endif; ?>
+
+<?php if(have_rows('outcome_items')): ?><section class="program-content-section"><div class="container program-two-column"><div><span class="program-section-number">03</span><h2><?php echo esc_html(get_field('outcomes_title') ?: 'Program Outcomes'); ?></h2><p><?php echo esc_html(get_field('outcomes_introduction')); ?></p></div><ul class="program-check-list"><?php while(have_rows('outcome_items')): the_row(); ?><li><span>✓</span><p><?php echo esc_html(get_sub_field('outcome')); ?></p></li><?php endwhile; ?></ul></div></section><?php endif; ?>
+
+<?php if(get_field('admission_description') || have_rows('admission_requirements')): ?><section class="program-content-section program-section-dark"><div class="container program-two-column"><div><span class="program-section-number">04</span><h2><?php echo esc_html(get_field('admission_title') ?: 'Admission Requirements'); ?></h2><?php echo wp_kses_post(get_field('admission_description')); ?></div><ol class="program-numbered-list"><?php while(have_rows('admission_requirements')): the_row(); ?><li><?php echo esc_html(get_sub_field('requirement')); ?></li><?php endwhile; ?></ol></div></section><?php endif; ?>
+
+<?php if(have_rows('target_audience')): ?><section class="program-content-section"><div class="container"><span class="program-section-number">05</span><h2><?php echo esc_html(get_field('who_for_title') ?: 'Who This Program Is For'); ?></h2><div class="program-audience-grid"><?php while(have_rows('target_audience')): the_row(); ?><div class="program-audience-item"><span>→</span><p><?php echo esc_html(get_sub_field('audience')); ?></p></div><?php endwhile; ?></div></div></section><?php endif; ?>
+
+<?php if(get_field('program_format_description') || have_rows('program_format_items')): ?><section class="program-content-section program-section-soft"><div class="container"><span class="program-section-number">06</span><h2><?php echo esc_html(get_field('program_format_title') ?: 'Program Format'); ?></h2><?php echo wp_kses_post(get_field('program_format_description')); ?><div class="program-format-grid"><?php while(have_rows('program_format_items')): the_row(); ?><div class="program-format-item"><span><?php echo esc_html(get_sub_field('label')); ?></span><strong><?php echo esc_html(get_sub_field('value')); ?></strong></div><?php endwhile; ?></div></div></section><?php endif; ?>
+
+<?php if(get_field('show_important_note') && get_field('important_note_text')): ?><section class="program-important-note-section"><div class="container"><div class="program-important-note"><span class="program-note-icon">!</span><div><h2><?php echo esc_html(get_field('important_note_title') ?: 'Important Note'); ?></h2><?php echo wp_kses_post(get_field('important_note_text')); ?></div></div></div></section><?php endif; ?>
+
+<section class="program-apply-section"><div class="container"><div class="program-apply-card"><div><span class="program-page-eyebrow">Take the next step</span><h2><?php echo esc_html(get_field('program_cta_title') ?: 'Ready to Apply?'); ?></h2><p><?php echo esc_html(get_field('program_cta_description')); ?></p></div><div class="program-apply-actions"><?php $cta=get_field('program_cta_link'); $second=get_field('program_secondary_cta'); if($cta): ?><a class="button button-light" href="<?php echo esc_url($cta['url']); ?>" target="<?php echo esc_attr($cta['target'] ?: '_self'); ?>"><?php echo esc_html($cta['title'] ?: 'Apply Now'); ?></a><?php endif; ?><?php if($second): ?><a class="button button-outline" href="<?php echo esc_url($second['url']); ?>" target="<?php echo esc_attr($second['target'] ?: '_self'); ?>"><?php echo esc_html($second['title']); ?></a><?php endif; ?></div></div></div></section>
+
+<?php $related=tentmaker_related_programs($id,3); if($related->have_posts()): ?><section class="related-programs-section"><div class="container"><div class="related-programs-heading"><div><span class="program-page-eyebrow">Continue Exploring</span><h2>Related Programs</h2></div><a class="text-link" href="<?php echo esc_url(get_post_type_archive_link('tm_program')); ?>">View All Programs →</a></div><div class="programs-grid"><?php while($related->have_posts()): $related->the_post(); get_template_part('template-parts/program-page/program-card',null,array('program_id'=>get_the_ID())); endwhile; wp_reset_postdata(); ?></div></div></section><?php endif; ?>
+</main>
+<?php endwhile; get_footer(); ?>
