@@ -17,7 +17,7 @@ function tentmaker_register_program_post_type() {
         'has_archive' => 'programs',
         'rewrite' => array( 'slug' => 'program', 'with_front' => false ),
         'menu_icon' => 'dashicons-welcome-learn-more',
-        'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes' ),
+        'supports' => array( 'title', 'excerpt', 'thumbnail', 'page-attributes' ),
     ) );
 }
 add_action( 'init', 'tentmaker_register_program_post_type' );
